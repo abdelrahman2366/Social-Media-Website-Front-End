@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Facebook - Register</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        
+        .register-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+            width: 300px;
+            text-align: center;
+        }
+        
+        .register-container h2 {
+            color: #1876f2;
+            margin-bottom: 20px;
+        }
+        
+        .register-container input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        
+        .register-container button {
+            background-color: #1876f2;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .register-container a {
+            display: block;
+            margin-top: 15px;
+            color: #1876f2;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="register-container">
+        <h2>Facebook Register</h2>
+        <input type="text" id="regEmail" placeholder="Email or Username">
+        <input type="password" id="regPassword" placeholder="Password">
+        <button onclick="register()">Sign Up</button>
+        <a href="login.html">Already have an account?</a>
+    </div>
+    <script>
+        function register() {
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+
+            if (!email || !password) {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            if (users.find(user => user.email === email)) {
+                alert("User already exists!");
+                return;
+            }
+
+            const newUser = {
+                email,
+                password
+            };
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('loggedInUser', JSON.stringify(newUser));
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+
+</html>

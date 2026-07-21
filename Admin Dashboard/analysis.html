@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics</title>
+</head>
+<body>
+    <style>
+
+        /* for Dark mode */
+        :root{
+            --bg:#f0f2f5;
+            --text:#1c1e21;
+            --card:#ffffff;
+            --accent:#1877f2;
+        }
+        .dark{
+            --bg:#18191a;
+            --text:#e4e6eb;
+            --card:#242526;
+            --accent:#3a8eff;
+        }
+
+
+
+
+        *{
+            margin:0; padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+         }
+
+         body{
+            background: var(--bg);
+            display: flex;
+            min-height: 100vh;
+            color: var(--text);
+            padding: 0;
+            
+         }
+
+         .container{
+            display: flex;
+            width: 100%;
+            margin: 0 auto;
+            background-color: var(--bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+         }
+
+         .main{
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            width: 100%;
+         }
+
+         /* aside (Left) */
+
+        .sidebar{
+            width: 220px;
+            padding: 20px;
+            background: var(--bg);
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+        } 
+
+        .sidebar h2{
+            margin-bottom: 40px;
+            color: var(--accent);
+            font-weight: bolder;
+            font-size: 35px;
+         }
+          .sidebar ul{
+            list-style: none;
+            width: 100%;
+            padding: 0;
+        }
+        .sidebar li{
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .sidebar li:hover{
+            background: var(--accent);
+            color: var(--card);
+        }
+        .dark-mode{
+            margin-top: auto;
+            padding: 10px;
+            width: 100%;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        a{
+            text-decoration: none;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+        
+        h1,h2,h3{ color: var(--text); }
+
+        .card{
+            background: var(--card);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card h2{
+            margin-bottom: 15px;
+        }
+
+        .audience{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+            gap: 20px;
+        }
+
+        .audience div{
+            background: var(--bg);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+
+        .grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(200px,1fr));
+            gap: 15px;
+        }
+        .item{
+            text-align: center;
+            padding: 15px;
+            background-color: var(--bg);
+            border-radius: 8px;
+        }
+        .value{
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text);
+        }
+        .label{
+            color: var(--text);
+            margin-top: 5px;
+        }
+
+        .chart-placeholder{
+            height: 250px;
+            margin-top: 20px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            color: var(--text);
+        }
+
+        .top_posts{ margin-top: 15px; }
+
+        .post-item{
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--bg);
+        }
+
+
+
+    </style>
+      
+
+
+
+        <div class="sidebar">
+            <h2>Facebook</h2>
+            <ul>
+                
+                <li><span class="icons">🖼️</span><a href="admin.html">Dashboard</a></li>
+                <li><span class="icons">👥</span><a href="users.html">Users</a></li>
+                <li><span class="icons">📊</span><a href="#">Analytics</a></li>
+                <li><span class="icons">📩</span><a href="#">Messages</a></li>
+                <li><span class="icons">⚙️</span><a href="#">Settings</a></li>
+                <li><span class="icons">🚪</span><a href="#">Log out</a></li>
+
+            </ul>
+            <button class="dark-mode" onclick="DarkMode()">Dark Mode</button>
+        </div>
+
+
+        <div class="container">
+            <div class="main">
+
+            
+        
+                <h1>Social Media Analytics</h1>
+
+                <div class="card">
+                    <h2>Account Summary</h2>
+                    <div class="grid">
+                        <div class="item">
+                            <div class="value">12.458</div>
+                            <div class="label">Followers</div>
+                        </div>
+                        <div class="item">
+                            <div class="value">3.458</div>
+                            <div class="label">Likes</div>
+                        </div>
+                        <div class="item">
+                            <div class="value">3.458</div>
+                            <div class="label">Comments</div>
+                        </div>
+                        <div class="item">
+                            <div class="value">$ 3.458</div>
+                            <div class="label">Earnings</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2> Top Performing Content </h2>
+                    <div class="top_posts">
+                        <span>New Product launch video</span>
+                        <span>5,432 views</span>
+                    </div>
+                    <div class="post-item">
+                        <span>Customer testimonial</span>
+                        <span>4,876 views</span>
+                    </div>
+                    <div class="post-item">
+                        <span>Customer testimonial</span>
+                        <span>4,876 views</span>
+                    </div>
+                    <div class="post-item">
+                        <span>Customer testimonial</span>
+                        <span>4,876 views</span>
+                    </div>
+
+                </div>
+
+                <div class="card">
+                    <h2> Audience Insights </h2>
+                    <div style="display: flex; gap: 30px;" class="audience">
+                        <div>
+                            <h3>Age Range</h3>
+                            <ul>
+                                <li>18-24: 35%</li>
+                                <li>25-34: 30%</li>
+                                <li>35-44: 20%</li>
+                                <li>45+: 15%</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3> Top Locations </h3>
+                            <ul>
+                                <li>Asyut: 40%</li>
+                                <li>Cairo: 50%</li>
+                                <li>Sohag: 25%</li>
+                                <li>Alexandria: 10%</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3> Best Post Times </h3>
+                            <ul>
+                                <li>Weekdays: 9-11 AM</li>
+                                <li>Weekdays: 7-9 PM</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+
+             </div>
+
+
+
+
+
+
+        </div>
+
+
+
+
+    <script>
+        function DarkMode(){
+            document.body.classList.toggle('dark');
+        }
+    </script>
+</body>
+</html>

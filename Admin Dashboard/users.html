@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users</title>
+</head>
+<body>
+    <style>
+
+
+        :root{
+            --bg:#f0f2f5;
+            --text:#1c1e21;
+            --card:#ffffff;
+            --accent:#1877f2;
+        }
+        .dark{
+            --bg:#18191a;
+            --text:#e4e6eb;
+            --card:#242526;
+            --accent:#3a8eff;
+        }
+
+
+
+        *{
+            margin:0; padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+         }
+
+         body{
+            background: var(--bg);
+            display: flex;
+            min-height: 100vh;
+            color: var(--text);
+            
+         }
+
+
+       .container{
+            display: flex;
+            width: 100%;
+         }
+
+         /* aside (Left) */
+        .sidebar{
+            width: 220px;
+            padding: 20px;
+            background: var(--bg);
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+        } 
+
+        .sidebar h2{
+            margin-bottom: 40px;
+            color: var(--accent);
+            font-weight: bolder;
+            font-size: 35px;
+         }
+          .sidebar ul{
+            list-style: none;
+            width: 100%;
+            padding: 0;
+        }
+        .sidebar li{
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .sidebar li:hover{
+            background: var(--accent);
+            color: var(--card);
+        }
+        .dark-mode{
+            margin-top: auto;
+            padding: 10px;
+            width: 100%;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        a{
+            text-decoration: none;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+
+
+
+
+       .users_page{
+          background: var(--bg);
+          padding: 20px;
+          border-radius: 12px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+          width: 100%;
+       }
+
+       .users_header{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+       }
+
+       .actions{
+        display: flex;
+        gap: 10px;
+       }
+
+       .actions input{
+        padding: 8px 12px;
+        border: 1px solid  #ccc;
+        border-radius: 8px;
+       }
+
+       .actions button{
+        padding: 8px 16px;
+        background: var(--accent);
+        color: var(--card);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+       }
+
+       .actions button:hover{
+        background: var(--accent);
+       }
+
+       /* table */
+       table{
+         width: 100%;
+         border-collapse: collapse;
+       }
+
+       th ,td{
+        padding: 12px;
+        border-bottom: 1px solid var(--bg);
+        text-align: left;
+       }
+       
+       .status{
+        padding: 4px 8px;
+        border-radius: 5px;
+        font-size: 12px;
+       }
+
+       .online{ background: #2ecc71; color:black; }
+
+       .offline{ background: #ccc; color: black; }
+
+       button{
+        padding: 5px 10px;
+        border: none;
+        background: var(--accent);
+        color: var(--card);
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 12px;
+       }
+
+       button.delete{    background: #e74c3c;    }
+
+
+    .user_card{
+        background: var(--bg);
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        width: 100%;
+    }
+
+    .user_card h2{
+        text-align: center;
+        font-size: 24px;
+        color: var(--accent);
+        margin-bottom: 20px;
+    }
+
+    form{
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    form input{
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        outline: none;
+        font-size: 16px;
+    }
+
+    form input:focus{ background: #14267a;  scale: 1.1; color: var(--bg); }
+
+
+
+    #submit{
+        width: 100%;
+        background: var(--accent);
+        color: var(--bg);
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    #submit:hover{
+        background: var(--accent);
+    }
+
+    #search{
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--bg);
+        border-radius: 8px;
+        outline: none;
+    }
+    #search:focus{ background: var(--accent);  scale: 1.1; color: var(--bg); }
+
+
+
+
+
+
+
+
+
+
+
+    </style>
+
+
+
+
+    <div class="container">
+
+
+
+
+        <div class="sidebar">
+            <h2>Facebook</h2>
+            <ul>
+            
+                <li><span class="icons">🖼️</span><a href="admin.html">Dashboard</a></li>
+                <li><span class="icons">👥</span><a href="#">Users</a></li>
+                <li><span class="icons">📊</span><a href="analysis.html">Analytics</a></li>
+                <li><span class="icons">📩</span><a href="#">Messages</a></li>
+                <li><span class="icons">⚙️</span><a href="#">Settings</a></li>
+                <li><span class="icons">🚪</span><a href="#">Logout</a></li>
+
+            </ul>
+            <button class="dark-mode" onclick="DarkMode()">Dark Mode</button>
+
+        </div>
+
+
+
+
+
+
+
+
+
+
+        
+        <div class="users_page">
+            
+
+
+
+            <!-- edit users and Search -->
+            <div class="user_card">
+                <h2>Users</h2>
+
+                <form action="" onsubmit="return validForm()">
+                    <input type="text" placeholder="name" id="name">
+                    <input type="email" placeholder="email" id="email">
+                    <button id="submit">Submit</button>
+                </form>
+                <input type="text" onkeyup="searchData(this.value)" type="search" placeholder="search By Name" id="search">
+ 
+            </div>
+
+                
+            <!-- Table -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td>Hassan</td>
+                        <td>hassan@gmail.com</td>
+                        <td><span class="status online">Online</span></td>
+                        <td>
+                            <button class="edit">Edit</button>
+                            <button class="del">Delete</button>
+                        </td>
+                    </tr>
+
+                    
+                    <tr>
+                        <td>Ahmed</td>
+                        <td>ahmed@gmail.com</td>
+                        <td><span class="status offline">Offline</span></td>
+                        <td>
+                            <button class="edit">Edit</button>
+                            <button class="del">Delete</button>
+                        </td>
+                    </tr>
+
+                    
+                    <tr>
+                        <td>Youssef</td>
+                        <td>youssef@gmail.com</td>
+                        <td><span class="status online">Online</span></td>
+                        <td>
+                            <button class="edit">Edit</button>
+                            <button class="del">Delete</button>
+                        </td>
+                    </tr>
+
+                    
+                    <tr>
+                        <td>Abdo</td>
+                        <td>abdo@gmail.com</td>
+                        <td><span class="status offline">Offline</span></td>
+                        <td>
+                            <button class="edit">Edit</button>
+                            <button class="del">Delete</button>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+    <script>
+        //  get elements
+        const table = document.querySelector("tbody");
+        const name = document.getElementById("name");
+        const email = document.getElementById("email");
+        const sub_btn = document.getElementById("submit");
+        const search = document.getElementById("search");
+
+        // flag for editing rows
+        let editR = null;
+
+
+        
+    // validation
+        function validForm(name,email){
+            const emailText = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const nameText = /^[a-zA-Z\s'-]+$/;
+
+            name = name.trim();
+            email = email.trim();
+
+
+            if(name === ""){
+                alert(" error ! please enter the name ");
+                return false
+            }
+            if(!nameText.test(name)){
+                alert(" error ! User name not valid try again ");
+                return false;
+            }
+            if(!emailText.test(email)){
+                alert(" error ! email not valid Try again ");
+                return false
+            }
+            return true;
+        }
+
+
+    // Table    
+    // delete User 
+       table.addEventListener("click",function(e){
+        if(e.target.classList.contains("del")){
+            e.target.closest("tr").remove();
+        }
+    // update User
+        if(e.target.classList.contains("edit")){
+            editR = e.target.closest("tr");
+            name.value = editR.cells[0].innerText;
+            email.value = editR.cells[1].innerText;
+
+        }
+
+       }) 
+
+
+    // send values and update table
+        sub_btn.addEventListener("click",function(e){
+            e.preventDefault();
+
+            const Update_name  = name.value.trim();
+            const Update_email = email.value.trim();
+
+            if(!validForm(Update_name,Update_email)) return;
+
+            if(editR){
+                editR.cells[0].textContent = Update_name;
+                editR.cells[1].textContent = Update_email;
+                editR = null;
+                name.value = "";
+                email.value = "";
+            }
+
+        });   
+
+
+
+
+
+    // Search
+        function searchData(value){
+            const rows  = table.querySelectorAll("tr");
+            value = value.toLowerCase();
+            rows.forEach(row =>{
+                const name = row.cells[0].textContent.toLowerCase();
+                row.style.display = name.includes(value)? "" : "none";
+            });
+        }
+
+
+        function DarkMode(){
+            document.body.classList.toggle('dark');
+        }
+    </script>
+
+
+
+
+
+
+
+</body>
+</html>

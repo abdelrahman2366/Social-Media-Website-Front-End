@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav_left">
+                <a href="index.html" class="logo-container">
+                    <i class="fab fa-facebook logo"></i>
+                </a>
+                <div class="searchbox">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search Facebook">
+                </div>
+            </div>
+
+            <div class="nav_center">
+                <ul>
+                    <li class="nav-item active">
+                        <a href="index.html" title="Home">
+                            <i class="fas fa-home"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" title="Friends">
+                            <i class="fas fa-user-friends"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" title="News">
+                            <i class="fas fa-globe"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav_right">
+                <ul>
+                    <li class="nav-item">
+                        <a href="notifications.html" title="Notifications">
+                            <i class="fas fa-bell"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/chat/chat.html" title="Messages">
+                            <i class="fas fa-comment"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item" onclick="settingsMenuClick()">
+                        <a href="#" title="Profile">
+                            <div class="profile-icon">
+                                <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Profile Picture">
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+
+        <!-- dropdown menu -->
+        <div class="dropdownmenu">
+            <div class="inner_dropdown">
+                <div class="user_prof">
+                    <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Profile Picture">
+                    <div>
+                        <a href="profile.html">View your profile</a>
+                    </div>
+                </div>
+                <hr>
+                <div class="user_prof">
+                    <i class="fas fa-cog"></i>
+                    <div>
+                        <a href="settings.html">Settings and Privacy</a>
+                    </div>
+                </div>
+                <hr>
+                <div class="user_prof">
+                    <i class="fas fa-question-circle"></i>
+                    <div>
+                        <a href="#">Help and Support</a>
+                    </div>
+                </div>
+                <hr>
+                <div class="user_prof">
+                    <i class="fas fa-moon"></i>
+                    <div>
+                        <a href="#" id="darkModeToggle">Display and accessibility</a>
+                    </div>
+                </div>
+                <hr>
+                <div class="user_prof">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <div>
+                        <a href="Login.html">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- left sidebar -->
+        <div class="left_bar">
+            <div class="sidebar-header">
+                <h3>Menu</h3>
+            </div>
+            <div class="imp_links">
+                <a href="trending.html">
+                    <i class="fas fa-fire"></i>
+                    <span>Trending Videos</span>
+                </a>
+                <a href="categories.html">
+                    <i class="fas fa-layer-group"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="news.html">
+                    <i class="fas fa-newspaper"></i>
+                    <span>Latest News</span>
+                </a>
+                <a href="User Dashboard/user.html">
+                    <i class="fas fa-users"></i>
+                    <span>User-dashboard</span>
+                </a>
+                <a href="Admin Dashboard/admin.html">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Admin-dashboard</span>
+                </a>
+                <a href="/survey/survey.html">
+                    <i class="fas fa-poll"></i>
+                    <span>Do a Survey</span>
+                </a>
+            </div>
+
+            <div class="sidebar-header">
+                <h3>Shortcuts</h3>
+            </div>
+            <div class="team_links">
+                <a href="/trending.html">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Trending Videos</span>
+                </a>
+                <a href="/category/categories.html">
+                    <i class="fas fa-th-large"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="news.html">
+                    <i class="fas fa-rss"></i>
+                    <span>Latest News</span>
+                </a>
+                <a href="settings.html">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="User Dashboard/user.html">
+                    <i class="fas fa-user"></i>
+                    <span>User-dashboard</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- main content -->
+        <div class="main_content">
+            <div class="send_post_container" id="postInputContainer">
+                <div class="user_prof">
+                    <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Profile Picture">
+                    <div>
+                        <p>User</p>
+                    </div>
+                </div>
+                <div class="posting_container">
+                    <textarea id="postText" rows="3" placeholder="What's on your mind?"></textarea>
+                    <input type="file" id="mediaInput" accept="image/*,video/*" style="display: none;" />
+                    <div class="media-preview" id="mediaPreview"></div>
+                    <div class="post_links">
+                        <a href="#" class="post-option">
+                            <i class="fas fa-video"></i>
+                            <span>Live Video</span>
+                        </a>
+                        <a href="#" class="post-option" onclick="triggerMediaInput()">
+                            <i class="fas fa-image"></i>
+                            <span>Photo/Video</span>
+                        </a>
+                        <a href="#" class="post-option">
+                            <i class="fas fa-smile"></i>
+                            <span>Feeling/Activity</span>
+                        </a>
+                    </div>
+                    <button class="create-post ripple" onclick="createPost()">
+                        <i class="fas fa-paper-plane"></i> Post
+                    </button>
+                </div>
+            </div>
+
+            <div class="stories-container">
+                <div class="story create-story">
+                    <div class="story-image">
+                        <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="User Profile">
+                        <div class="add-story">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </div>
+                    <p>Create Story</p>
+                </div>
+                <div class="story">
+                    <div class="story-image" style="background-image: url('/images/postimg2.jpg');">
+                        <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Friend 1" class="story-profile">
+                    </div>
+                    <p>Friend 1</p>
+                </div>
+                <div class="story">
+                    <div class="story-image" style="background-image: url('/images/postimg3.jpg');">
+                        <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Friend 2" class="story-profile">
+                    </div>
+                    <p>Friend 2</p>
+                </div>
+                <div class="story">
+                    <div class="story-image" style="background-image: url('/images/postimg4.jpg');">
+                        <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Friend 3" class="story-profile">
+                    </div>
+                    <p>Friend 3</p>
+                </div>
+            </div>
+
+            <div class="post_container">
+                <div class="post-header">
+                    <div class="user_prof">
+                        <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Profile Picture">
+                        <div>
+                            <p>User</p>
+                            <span>May 4 2025, 4:30 pm</span>
+                        </div>
+                    </div>
+                    <div class="post-options">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                <p class="post_content">Lorem ipsum dolor sit amet consectetur adipisicing elit. Temporibus obcaecati doloribus accusamus odio dolor iusto ratione esse, commodi ea cumque itaque rem, tempora molestias, quisquam magni praesentium expedita quae repudiandae.</p>
+                <img src="/images/photo-1661852818096-e74ff4f806bb.jpg" class="postimg" alt="Post Image">
+
+                <div class="post_reacts">
+                    <div class="reactions">
+                        <span><i class="fas fa-thumbs-up"></i> 23</span>
+                    </div>
+                    <div class="comment-share-count">
+                        <span>50 comments</span>
+                        <span>10 shares</span>
+                    </div>
+                </div>
+
+                <div class="post-actions">
+                    <div class="activity_icons">
+                        <div class="like_button" data-liked="false">
+                            <i class="far fa-thumbs-up"></i>
+                            <span>Like</span>
+                        </div>
+                        <div class="comment_button">
+                            <i class="far fa-comment"></i>
+                            <span>Comment</span>
+                        </div>
+                        <div class="share-button">
+                            <i class="far fa-share-square"></i>
+                            <span>Share</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comment_section">
+                    <div class="comment-input-container">
+                        <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Profile Picture">
+                        <div class="comment-input-wrapper">
+                            <input type="text" class="comment_input" placeholder="Write a comment...">
+                            <div class="comment-actions">
+                                <i class="far fa-smile"></i>
+                                <i class="fas fa-camera"></i>
+                                <i class="far fa-paper-plane submit_comment_btn"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comments_list"></div>
+                </div>
+            </div>
+
+            <div class="post_container">
+                <div class="post-header">
+                    <div class="user_prof">
+                        <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Profile Picture">
+                        <div>
+                            <p>User</p>
+                            <span>Sep 5 2025, 1:30 pm</span>
+                        </div>
+                    </div>
+                    <div class="post-options">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                <p class="post_content">Lorem ipsum dolor sit amet consectetur adipisicing elit. Temporibus obcaecati doloribus accusamus odio dolor iusto ratione esse, commodi ea cumque itaque rem, tempora molestias, quisquam magni praesentium expedita quae repudiandae.</p>
+                <img src="/images/postimg2.jpg" class="postimg" alt="Post Image">
+
+                <div class="post_reacts">
+                    <div class="reactions">
+                        <span><i class="fas fa-thumbs-up"></i> 23</span>
+                    </div>
+                    <div class="comment-share-count">
+                        <span>50 comments</span>
+                        <span>10 shares</span>
+                    </div>
+                </div>
+
+                <div class="post-actions">
+                    <div class="activity_icons">
+                        <div class="like_button" data-liked="false">
+                            <i class="far fa-thumbs-up"></i>
+                            <span>Like</span>
+                        </div>
+                        <div class="comment_button">
+                            <i class="far fa-comment"></i>
+                            <span>Comment</span>
+                        </div>
+                        <div class="share-button">
+                            <i class="far fa-share-square"></i>
+                            <span>Share</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comment_section">
+                    <div class="comment-input-container">
+                        <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Profile Picture">
+                        <div class="comment-input-wrapper">
+                            <input type="text" class="comment_input" placeholder="Write a comment...">
+                            <div class="comment-actions">
+                                <i class="far fa-smile"></i>
+                                <i class="fas fa-camera"></i>
+                                <i class="far fa-paper-plane submit_comment_btn"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comments_list"></div>
+                </div>
+            </div>
+
+            <!-- Additional posts here (similar structure) -->
+        </div>
+
+        <!-- right sidebar -->
+        <div class="right_bar">
+            <div class="section-header">
+                <h4>Sponsored</h4>
+            </div>
+            <div class="ad">
+                <div class="ad-item">
+                    <img src="/images/responsive_web_design.jpg" alt="Web Design">
+                    <div class="ad-content">
+                        <h4>Learn Web Design</h4>
+                        <p>Master responsive design with our courses</p>
+                    </div>
+                </div>
+                <div class="ad-item">
+                    <img src="/images/Website-Design-ad-for-web-01.jpg" alt="Website Design">
+                    <div class="ad-content">
+                        <h4>Professional Services</h4>
+                        <p>Get your business online today</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h4>Contacts</h4>
+                <div class="contact-actions">
+                    <i class="fas fa-search"></i>
+                    <i class="fas fa-ellipsis-h"></i>
+                </div>
+            </div>
+            <div class="contacts-list">
+                <div class="contact">
+                    <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Friend 1">
+                    <span>Friend 1</span>
+                    <span class="online-indicator"></span>
+                </div>
+                <div class="contact">
+                    <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Friend 2">
+                    <span>Friend 2</span>
+                    <span class="online-indicator"></span>
+                </div>
+                <div class="contact">
+                    <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Friend 3">
+                    <span>Friend 3</span>
+                </div>
+                <div class="contact">
+                    <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Friend 4">
+                    <span>Friend 4</span>
+                    <span class="online-indicator"></span>
+                </div>
+                <div class="contact">
+                    <img src="/images/453178253_471506465671661_2781666950760530985_n.png" alt="Friend 5">
+                    <span>Friend 5</span>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h4>Group Conversations</h4>
+            </div>
+            <div class="contacts-list">
+                <div class="contact">
+                    <div class="group-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <span>Web Development</span>
+                </div>
+                <div class="contact">
+                    <div class="group-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <span>Design Inspiration</span>
+                </div>
+                <div class="contact">
+                    <div class="group-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <span>Social Media Tips</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to top button -->
+    <button id="back-to-top" title="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

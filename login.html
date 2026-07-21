@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Facebook - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+            width: 300px;
+            text-align: center;
+        }
+        
+        .login-container h2 {
+            color: #1876f2;
+            margin-bottom: 20px;
+        }
+        
+        .login-container input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        
+        .login-container button {
+            background-color: #1876f2;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        .login-container a {
+            display: block;
+            margin-top: 15px;
+            color: #1876f2;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <h2>Facebook Login</h2>
+        <input type="text" id="loginEmail" placeholder="Email or Username">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <button onclick="login()">Log In</button>
+        <a href="register.html">Create New Account</a>
+    </div>
+    <script>
+        function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+
+            const found = users.find(user => user.email === email && user.password === password);
+            if (found) {
+                localStorage.setItem('loggedInUser', JSON.stringify(found));
+                window.location.href = "index.html";
+            } else {
+                alert("Invalid credentials!");
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Settings</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            height: 100vh;
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #1877f2;
+            color: white;
+            padding: 16px 24px;
+            font-size: 24px;
+            font-weight: bold;
+            z-index: 10;
+        }
+        
+        .settings-layout {
+            display: flex;
+            width: 100%;
+            margin-top: 64px;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: #fff;
+            border-right: 1px solid #ddd;
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar h3 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #1877f2;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sidebar li {
+            padding: 10px 12px;
+            cursor: pointer;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            color: #050505;
+        }
+        
+        .sidebar li:hover,
+        .sidebar li.active {
+            background-color: #e4e6eb;
+        }
+        
+        .settings-content {
+            flex: 1;
+            padding: 30px;
+            background-color: #f0f2f5;
+            overflow-y: auto;
+        }
+        
+        .section h2 {
+            font-size: 18px;
+            color: #1877f2;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        
+        .form-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        .save-btn {
+            background-color: #1877f2;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+        
+        .save-btn:hover {
+            background-color: #145dbf;
+        }
+        
+        .confirmation {
+            display: none;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 6px;
+            animation: fadeInOut 3s ease-in-out;
+        }
+        
+        @keyframes fadeInOut {
+            0% {
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+        
+        .back-btn {
+            background-color: #e4e6eb;
+            color: #050505;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        
+        .back-btn:hover {
+            background-color: #d8dadf;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>⚙️ Settings</header>
+
+    <div class="settings-layout">
+        <div class="sidebar">
+            <h3>Settings</h3>
+            <ul id="menu">
+                <li class="active" onclick="showSection('account')">Account</li>
+                <li onclick="showSection('privacy')">Privacy</li>
+                <li onclick="showSection('notifications')">Notifications</li>
+                <li onclick="showSection('appearance')">Appearance</li>
+                <li onclick="showSection('security')">Security</li>
+            </ul>
+            <button class="back-btn" onclick="window.location.href='index.html'">← Back to Main Page</button>
+        </div>
+
+        <div class="settings-content">
+
+            <div class="section" id="account">
+                <h2>Account Settings</h2>
+                <div class="form-group">
+                    <label>Display Name</label>
+                    <input type="text" id="username" placeholder="Enter your name" />
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" />
+                </div>
+                <button class="save-btn" onclick="saveSettings('account')">Save Account Settings</button>
+                <div class="confirmation" id="confirm-account">✅ Settings saved successfully!</div>
+            </div>
+
+            <div class="section" id="privacy" style="display:none">
+                <h2>Privacy Settings</h2>
+                <div class="form-group">
+                    <label>Profile Visibility</label>
+                    <select id="visibility">
+            <option value="everyone">Everyone</option>
+            <option value="friends">Friends Only</option>
+            <option value="onlyme">Only Me</option>
+          </select>
+                </div>
+                <div class="form-group">
+                    <label>
+            <input type="checkbox" id="searchable" />
+            Allow people to find me via email
+          </label>
+                </div>
+                <button class="save-btn" onclick="saveSettings('privacy')">Save Privacy Settings</button>
+                <div class="confirmation" id="confirm-privacy">✅ Settings saved successfully!</div>
+            </div>
+
+            <div class="section" id="notifications" style="display:none">
+                <h2>Notification Settings</h2>
+                <div class="form-group">
+                    <label><input type="checkbox" id="notif-messages" /> Message Notifications</label>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="notif-sounds" /> Sound Alerts</label>
+                </div>
+                <button class="save-btn" onclick="saveSettings('notifications')">Save Notification Settings</button>
+                <div class="confirmation" id="confirm-notifications">✅ Settings saved successfully!</div>
+            </div>
+
+            <div class="section" id="appearance" style="display:none">
+                <h2>Appearance</h2>
+                <div class="form-group">
+                    <label>Theme</label>
+                    <select id="theme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="auto">Auto</option>
+          </select>
+                </div>
+                <button class="save-btn" onclick="saveSettings('appearance')">Save Appearance Settings</button>
+                <div class="confirmation" id="confirm-appearance">✅ Settings saved successfully!</div>
+            </div>
+
+            <div class="section" id="security" style="display:none">
+                <h2>Security</h2>
+                <div class="form-group">
+                    <label>Change Password</label>
+                    <input type="password" placeholder="New Password" />
+                </div>
+                <div class="form-group">
+                    <label>Two-Factor Authentication</label>
+                    <select>
+            <option value="off">Off</option>
+            <option value="sms">SMS</option>
+            <option value="authenticator">Authenticator App</option>
+          </select>
+                </div>
+                <button class="save-btn" onclick="saveSettings('security')">Save Security Settings</button>
+                <div class="confirmation" id="confirm-security">✅ Settings saved successfully!</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => sec.style.display = 'none');
+            document.getElementById(sectionId).style.display = 'block';
+
+            const menuItems = document.querySelectorAll('#menu li');
+            menuItems.forEach(item => item.classList.remove('active'));
+            document.querySelector(`#menu li[onclick*="${sectionId}"]`).classList.add('active');
+        }
+
+        function saveSettings(section) {
+            if (section === 'account') {
+                localStorage.setItem("settings-username", document.getElementById("username").value);
+                localStorage.setItem("settings-email", document.getElementById("email").value);
+            }
+            const confirm = document.getElementById(`confirm-${section}`);
+            confirm.style.display = 'block';
+            setTimeout(() => {
+                confirm.style.display = 'none';
+            }, 3000);
+        }
+
+        window.onload = () => {
+            const name = localStorage.getItem("settings-username");
+            const email = localStorage.getItem("settings-email");
+            if (name) document.getElementById("username").value = name;
+            if (email) document.getElementById("email").value = email;
+        };
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <style>
+         :root {
+            --bg: #f0f2f5;
+            --text: #1c1e21;
+            --card: #ffffff;
+            --accent: #1877f2;
+        }
+        
+        .dark {
+            --bg: #18191a;
+            --text: #e4e6eb;
+            --card: #242526;
+            --accent: #3a8eff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+        
+        body {
+            background: var(--bg);
+            display: flex;
+            min-height: 100vh;
+            color: var(--text);
+        }
+        
+        .container {
+            display: flex;
+            width: 100%;
+        }
+        /* aside (Left) */
+        
+        .sidebar {
+            width: 220px;
+            padding: 20px;
+            background: var(--bg);
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar h2 {
+            margin-bottom: 40px;
+            color: var(--accent);
+            font-weight: bolder;
+            font-size: 35px;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            width: 100%;
+            padding: 0;
+        }
+        
+        .sidebar li {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .sidebar li:hover {
+            background: var(--accent);
+            color: var(--card);
+        }
+        
+        .dark-mode {
+            margin-top: auto;
+            padding: 10px;
+            width: 100%;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        a {
+            text-decoration: none;
+            font-weight: bold;
+            color: var(--text);
+        }
+        /* main (Center) */
+        
+        main {
+            flex: 1;
+            padding: 20px;
+        }
+        
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cards {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            flex: 1;
+            padding: 20px;
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card .icons {
+            font-size: 36px;
+        }
+        
+        .card .text {
+            color: var(--text);
+        }
+        /* table (Bottom) */
+        
+        .users {
+            margin-top: 40px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        th,
+        td {
+            text-align: left;
+            padding: 12px;
+        }
+        
+        th {
+            background: var(--bg);
+            color: var(--text);
+        }
+        
+        tr:nth-child(even) {
+            background: var(--bg);
+        }
+        
+        .status {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .online {
+            background: var(--card);
+            color: var(--text);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="sidebar">
+            <h2>Facebook</h2>
+            <ul>
+
+                <li><span class="icons">🖼️</span><a href="#">Dashboard</a></li>
+                <li><span class="icons">👥</span><a href="/Admin Dashboard/users.html">Users</a></li>
+                <li><span class="icons">📊</span><a href="/Admin Dashboard/analysis.html">Analytics</a></li>
+                <li><span class="icons">📩</span><a href="#">Messages</a></li>
+                <li><span class="icons">⚙️</span><a href="#">Settings</a></li>
+                <li><span class="icons">🚪</span><a href="#">Log out</a></li>
+
+            </ul>
+            <button class="dark-mode" onclick="DarkMode()">Dark Mode</button>
+        </div>
+
+        <main>
+
+
+            <div class="top">
+                <h1>Dashboard</h1>
+            </div>
+
+            <!-- cards -->
+            <div class="cards">
+                <div class="card">
+                    <span class="icons">👥</span>
+                    <h3 class="text">Total Users</h3>
+                    <p class="text">20</p>
+                </div>
+                <div class="card">
+                    <span class="icons">📢</span>
+                    <h3 class="text">Active Ads</h3>
+                    <p class="text">5</p>
+                </div>
+                <div class="card">
+                    <span class="icons">💰</span>
+                    <h3 class="text">Revenue</h3>
+                    <p class="text">$35.000</p>
+                </div>
+                <div class="card">
+                    <span class="icons">📈</span>
+                    <h3 class="text">Daily Engagement</h3>
+                    <p class="text">45</p>
+                </div>
+            </div>
+
+            <!-- Table Users -->
+            <div class="users">
+                <h2>Recent Users</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>email</th>
+                            <th>password</th>
+                            <th>status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hamed</td>
+                            <td>hamed@gmail.com</td>
+                            <td>hamed125</td>
+                            <td><span class="status online">Online</span></td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+
+        </main>
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+
+
+    <script>
+        function funcTheme() {
+            document.body.classList.toggle('dark');
+
+            if (document.body.classList.contains('dark')) {
+
+
+                document.body.style.background = '#333';
+                document.body.style.color = '#f6f6f6';
+
+            } else {
+
+                document.body.style.background = '#f6f6f9';
+                document.body.style.color = '#333';
+
+            }
+
+        }
+
+
+        function DarkMode() {
+            document.body.classList.toggle('dark');
+        }
+    </script>
+
+
+</body>
+
+</html>
